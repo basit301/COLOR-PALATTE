@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Extended Gradient Palette Preview</title>
+  <style>
+    :root {
+      /* === DARK & BLUE COMBINATIONS === */
+      --blue-black: linear-gradient(135deg, #191716, #003e91);
+      --deep-blue: linear-gradient(135deg, #003e91, #002063);
+      --navy-deep: linear-gradient(135deg, #002063, #041642);
+      --midnight-purple: linear-gradient(135deg, #041642, #191716);
+
+      /* === PREMIUM PURPLE / VIOLET TONES === */
+      --royal-violet: linear-gradient(135deg, #2C0E4A, #6A0DAD);
+      --magenta-glow: linear-gradient(135deg, #6A0DAD, #C71585);
+      --pink-luxe: linear-gradient(135deg, #C71585, #FF66B2);
+      --amethyst-shine: linear-gradient(135deg, #4B0082, #8A2BE2);
+
+      /* === TEAL & CYAN MIXES === */
+      --deep-teal: linear-gradient(135deg, #012A36, #014D4E);
+      --aqua-teal: linear-gradient(135deg, #014D4E, #00B8A9);
+      --ocean-blue: linear-gradient(135deg, #002D62, #00BFFF);
+      --turquoise-glow: linear-gradient(135deg, #007C91, #00E5FF);
+
+      /* === GOLD & LUXURY ACCENTS === */
+      --gold-black: linear-gradient(135deg, #191716, #FFD700);
+      --gold-deepblue: linear-gradient(135deg, #002063, #C7A008);
+      --platinum-violet: linear-gradient(135deg, #6A0DAD, #E0E0E0);
+      --bronze-shade: linear-gradient(135deg, #4A2511, #B87333);
+
+      /* === MODERN DARK THEMES === */
+      --graphite-glow: linear-gradient(135deg, #0F0F0F, #1E1E1E);
+      --carbon-blue: linear-gradient(135deg, #1A1A1D, #003459);
+      --obsidian-purple: linear-gradient(135deg, #1E1B29, #4B0082);
+      --midnight-fade: linear-gradient(135deg, #0B0C10, #1F2833);
+
+      /* === SUNSET & WARM TONES === */
+      --sunset-blaze: linear-gradient(135deg, #FF512F, #DD2476, #8E2DE2);
+      --coral-horizon: linear-gradient(135deg, #FF9966, #FF5E62, #D4145A);
+      --amber-dream: linear-gradient(135deg, #FFB75E, #ED8F03);
+      --peach-glow: linear-gradient(135deg, #FF9A8B, #FF6A88, #FF99AC);
+
+      /* === NATURE & EARTHY MIXES === */
+      --forest-dusk: linear-gradient(135deg, #0B3D20, #1E5631, #A4DE02);
+      --sage-green: linear-gradient(135deg, #617A55, #A3B18A, #E9EFC0);
+      --moss-gold: linear-gradient(135deg, #3D550C, #81B622, #ECF87F);
+      --earthy-clay: linear-gradient(135deg, #5C4033, #A0522D, #D2691E);
+
+      /* === CYBER & FUTURISTIC BLENDS === */
+      --neon-cyber: linear-gradient(135deg, #00F260, #0575E6, #8E2DE2);
+      --aqua-fusion: linear-gradient(135deg, #00C9FF, #92FE9D);
+      --purple-cyber: linear-gradient(135deg, #6A00F4, #C300FF, #FF0099);
+      --electric-night: linear-gradient(135deg, #0F2027, #203A43, #2C5364);
+
+      /* === MINIMAL LIGHT THEMES === */
+      --frost-white: linear-gradient(135deg, #E0EAFC, #CFDEF3);
+      --pearl-glow: linear-gradient(135deg, #FFFFFF, #ECE9E6);
+      --soft-blush: linear-gradient(135deg, #FAD0C4, #FFD1FF);
+      --cream-luxe: linear-gradient(135deg, #FFF1EB, #ACE0F9);
+
+      /* === LUXURY DARK MIXES === */
+      --onyx-gold: linear-gradient(135deg, #0B0B0B, #434343, #FFD700);
+      --black-rose: linear-gradient(135deg, #000000, #4B0C1D, #8A2387);
+      --midnight-garnet: linear-gradient(135deg, #1A0F1F, #4B0D2F, #A71D31);
+      --cosmic-dark: linear-gradient(135deg, #0F0C29, #302B63, #24243E);
+
+      /* === ICE & SPACE BLENDS === */
+      --galaxy-blue: linear-gradient(135deg, #2E3192, #1BFFFF);
+      --ice-frost: linear-gradient(135deg, #83A4D4, #B6FBFF);
+      --aurora-glow: linear-gradient(135deg, #00C3FF, #FFFF1C);
+      --moonlight: linear-gradient(135deg, #1C1C1C, #434343, #BDC3C7);
+      
+      /* === CYBERPUNK / NEON CITY === */
+      --neon-pulse: linear-gradient(135deg, #ff00cc, #333399, #00ffff);
+      --electric-vibe: linear-gradient(135deg, #fc466b, #3f5efb, #00dbde);
+      --night-runner: linear-gradient(135deg, #0f0c29, #302b63, #ff0080);
+      --vaporwave: linear-gradient(135deg, #ff6ec4, #7873f5, #3acfd5);
+      --miami-glow: linear-gradient(135deg, #ff0844, #ffb199, #00f0ff);
+      --cyber-sunset: linear-gradient(135deg, #ff007f, #ff6a00, #ffe600);
+      --quantum-flux: linear-gradient(135deg, #00c3ff, #ffff1c, #ff0099);
+      --neon-drip: linear-gradient(135deg, #00dbde, #fc00ff, #00f0ff);
+      --ultraviolet: linear-gradient(135deg, #654ea3, #eaafc8, #c471ed);
+      --retrowave-grid: linear-gradient(135deg, #141e30, #243b55, #ff0099);
+
+    }
+
+    /* ===== GENERAL LAYOUT ===== */
+    body {
+      font-family: "Poppins", sans-serif;
+      background: #111;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 40px;
+      min-height: 100vh;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 2rem;
+      letter-spacing: 1px;
+    }
+
+    .palette {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      width: 100%;
+      max-width: 1200px;
+    }
+
+    .color-box {
+      border-radius: 12px;
+      height: 130px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+      font-weight: 500;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .color-box:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 0 20px rgba(255, 0, 255, 0.6),
+        0 0 40px rgba(0, 255, 255, 0.4),
+        0 0 80px rgba(255, 0, 255, 0.3);
+    }
+
+    /* === APPLY GRADIENTS === */
+    .blue-black {
+      background: var(--blue-black);
+    }
+
+    .deep-blue {
+      background: var(--deep-blue);
+    }
+
+    .navy-deep {
+      background: var(--navy-deep);
+    }
+
+    .midnight-purple {
+      background: var(--midnight-purple);
+    }
+
+    .royal-violet {
+      background: var(--royal-violet);
+    }
+
+    .magenta-glow {
+      background: var(--magenta-glow);
+    }
+
+    .pink-luxe {
+      background: var(--pink-luxe);
+    }
+
+    .amethyst-shine {
+      background: var(--amethyst-shine);
+    }
+
+    .deep-teal {
+      background: var(--deep-teal);
+    }
+
+    .aqua-teal {
+      background: var(--aqua-teal);
+    }
+
+    .ocean-blue {
+      background: var(--ocean-blue);
+    }
+
+    .turquoise-glow {
+      background: var(--turquoise-glow);
+    }
+
+    .gold-black {
+      background: var(--gold-black);
+    }
+
+    .gold-deepblue {
+      background: var(--gold-deepblue);
+    }
+
+    .platinum-violet {
+      background: var(--platinum-violet);
+    }
+
+    .bronze-shade {
+      background: var(--bronze-shade);
+    }
+
+    .graphite-glow {
+      background: var(--graphite-glow);
+    }
+
+    .carbon-blue {
+      background: var(--carbon-blue);
+    }
+
+    .obsidian-purple {
+      background: var(--obsidian-purple);
+    }
+
+    .midnight-fade {
+      background: var(--midnight-fade);
+    }
+
+    .sunset-blaze {
+      background: var(--sunset-blaze);
+    }
+
+    .coral-horizon {
+      background: var(--coral-horizon);
+    }
+
+    .amber-dream {
+      background: var(--amber-dream);
+    }
+
+    .peach-glow {
+      background: var(--peach-glow);
+    }
+
+    .forest-dusk {
+      background: var(--forest-dusk);
+    }
+
+    .sage-green {
+      background: var(--sage-green);
+    }
+
+    .moss-gold {
+      background: var(--moss-gold);
+    }
+
+    .earthy-clay {
+      background: var(--earthy-clay);
+    }
+
+    .neon-cyber {
+      background: var(--neon-cyber);
+    }
+
+    .aqua-fusion {
+      background: var(--aqua-fusion);
+    }
+
+    .purple-cyber {
+      background: var(--purple-cyber);
+    }
+
+    .electric-night {
+      background: var(--electric-night);
+    }
+
+    .frost-white {
+      background: var(--frost-white);
+      color: #000;
+    }
+
+    .pearl-glow {
+      background: var(--pearl-glow);
+      color: #000;
+    }
+
+    .soft-blush {
+      background: var(--soft-blush);
+      color: #000;
+    }
+
+    .cream-luxe {
+      background: var(--cream-luxe);
+      color: #000;
+    }
+
+    .onyx-gold {
+      background: var(--onyx-gold);
+    }
+
+    .black-rose {
+      background: var(--black-rose);
+    }
+
+    .midnight-garnet {
+      background: var(--midnight-garnet);
+    }
+
+    .cosmic-dark {
+      background: var(--cosmic-dark);
+    }
+
+    .galaxy-blue {
+      background: var(--galaxy-blue);
+    }
+
+    .ice-frost {
+      background: var(--ice-frost);
+      color: #000;
+    }
+
+    .aurora-glow {
+      background: var(--aurora-glow);
+      color: #000;
+    }
+
+    .moonlight {
+      background: var(--moonlight);
+    }
+
+    .neon-pulse {
+      background: var(--neon-pulse);
+    }
+
+    .electric-vibe {
+      background: var(--electric-vibe);
+    }
+
+    .night-runner {
+      background: var(--night-runner);
+    }
+
+    .vaporwave {
+      background: var(--vaporwave);
+    }
+
+    .miami-glow {
+      background: var(--miami-glow);
+    }
+
+    .cyber-sunset {
+      background: var(--cyber-sunset);
+    }
+
+    .quantum-flux {
+      background: var(--quantum-flux);
+    }
+
+    .neon-drip {
+      background: var(--neon-drip);
+    }
+
+    .ultraviolet {
+      background: var(--ultraviolet);
+    }
+
+    .retrowave-grid {
+      background: var(--retrowave-grid);
+    }
+  </style>
+</head>
+
+<body>
+  <h1>🎨 Extended Gradient Palette Preview</h1>
+  <div class="palette">
+    <div class="color-box blue-black">blue-black</div>
+    <div class="color-box deep-blue">deep-blue</div>
+    <div class="color-box navy-deep">navy-deep</div>
+    <div class="color-box midnight-purple">midnight-purple</div>
+
+    <div class="color-box royal-violet">royal-violet</div>
+    <div class="color-box magenta-glow">magenta-glow</div>
+    <div class="color-box pink-luxe">pink-luxe</div>
+    <div class="color-box amethyst-shine">amethyst-shine</div>
+
+    <div class="color-box deep-teal">deep-teal</div>
+    <div class="color-box aqua-teal">aqua-teal</div>
+    <div class="color-box ocean-blue">ocean-blue</div>
+    <div class="color-box turquoise-glow">turquoise-glow</div>
+
+    <div class="color-box gold-black">gold-black</div>
+    <div class="color-box gold-deepblue">gold-deepblue</div>
+    <div class="color-box platinum-violet">platinum-violet</div>
+    <div class="color-box bronze-shade">bronze-shade</div>
+
+    <div class="color-box graphite-glow">graphite-glow</div>
+    <div class="color-box carbon-blue">carbon-blue</div>
+    <div class="color-box obsidian-purple">obsidian-purple</div>
+    <div class="color-box midnight-fade">midnight-fade</div>
+
+    <div class="color-box sunset-blaze">sunset-blaze</div>
+    <div class="color-box coral-horizon">coral-horizon</div>
+    <div class="color-box amber-dream">amber-dream</div>
+    <div class="color-box peach-glow">peach-glow</div>
+
+    <div class="color-box forest-dusk">forest-dusk</div>
+    <div class="color-box sage-green">sage-green</div>
+    <div class="color-box moss-gold">moss-gold</div>
+    <div class="color-box earthy-clay">earthy-clay</div>
+
+    <div class="color-box neon-cyber">neon-cyber</div>
+    <div class="color-box aqua-fusion">aqua-fusion</div>
+    <div class="color-box purple-cyber">purple-cyber</div>
+    <div class="color-box electric-night">electric-night</div>
+
+    <div class="color-box frost-white">frost-white</div>
+    <div class="color-box pearl-glow">pearl-glow</div>
+    <div class="color-box soft-blush">soft-blush</div>
+    <div class="color-box cream-luxe">cream-luxe</div>
+
+    <div class="color-box onyx-gold">onyx-gold</div>
+    <div class="color-box black-rose">black-rose</div>
+    <div class="color-box midnight-garnet">midnight-garnet</div>
+    <div class="color-box cosmic-dark">cosmic-dark</div>
+
+    <div class="color-box galaxy-blue">galaxy-blue</div>
+    <div class="color-box ice-frost">ice-frost</div>
+    <div class="color-box aurora-glow">aurora-glow</div>
+    <div class="color-box moonlight">moonlight</div>
+
+    <div class="color-box neon-pulse">neon-pulse</div>
+    <div class="color-box electric-vibe">electric-vibe</div>
+    <div class="color-box night-runner">night-runner</div>
+    <div class="color-box vaporwave">vaporwave</div>
+    <div class="color-box miami-glow">miami-glow</div>
+    <div class="color-box cyber-sunset">cyber-sunset</div>
+    <div class="color-box quantum-flux">quantum-flux</div>
+    <div class="color-box neon-drip">neon-drip</div>
+    <div class="color-box ultraviolet">ultraviolet</div>
+    <div class="color-box retrowave-grid">retrowave-grid</div>
+
+  </div>
+</body>
+
+</html>
